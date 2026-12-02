@@ -25,14 +25,14 @@ const fmtDataCompleta = new Intl.DateTimeFormat('pt-BR', {
 function formatarBytes(bytes) {
   const n = Number(bytes) || 0;
   if (n <= 0) return '0 B';
-  if (n < 1024) return `${fmtInteiro.format(Math.round(n))} B`;
-  const kb = n / 1024;
-  if (kb < 1024) return `${kb >= 100 ? fmtInteiro.format(Math.round(kb)) : fmtDec1.format(kb)} KB`;
-  const mb = kb / 1024;
-  if (mb < 1024) return `${mb >= 100 ? fmtDec1.format(mb) : fmtDec2.format(mb)} MB`;
-  const gb = mb / 1024;
-  if (gb < 1024) return `${fmtDec1.format(gb)} GB`;
-  return `${fmtDec2.format(gb / 1024)} TB`;
+  if (n < 1000) return `${fmtInteiro.format(Math.round(n))} B`;
+  const kb = n / 1000;
+  if (kb < 999.5) return `${kb >= 100 ? fmtInteiro.format(Math.round(kb)) : fmtDec1.format(kb)} KB`;
+  const mb = n / 1e6;
+  if (mb < 999.95) return `${mb >= 100 ? fmtDec1.format(mb) : fmtDec2.format(mb)} MB`;
+  const gb = n / 1e9;
+  if (gb < 999.95) return `${fmtDec1.format(gb)} GB`;
+  return `${fmtDec2.format(n / 1e12)} TB`;
 }
 
 function formatarEconomia(pct) {
@@ -243,10 +243,12 @@ async function verificarEstadoInicial() {
 }
 
 async function entrarNaGaleria() {
-  mostrarTela('galeria');
   estado.filtro = 'tudo';
   atualizarSegmentedUI();
+  $('galeria-grupos').innerHTML = '';
+  $('galeria-vazia').hidden = true;
   await Promise.all([carregarResumo(), carregarArquivos({ reiniciar: true })]);
+  mostrarTela('galeria');
   atualizarPolling();
 }
 
@@ -333,6 +335,8 @@ async function sairDaConta() {
   estado.arquivos = [];
   estado.resumo = null;
   estado.envios = [];
+  $('galeria-grupos').innerHTML = '';
+  $('galeria-vazia').hidden = true;
   atualizarPillEnvios();
   mostrarTela('entrar');
   $('entrar-nome').focus();
