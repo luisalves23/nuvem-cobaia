@@ -293,8 +293,8 @@ def ver(ident: str, req: Request):
     if a["tipo"] == "video":
         mt = "video/mp4" if a["objeto"].endswith(".mp4") else ("video/quicktime" if a["nome"].lower().endswith(".mov") else "video/mp4")
         return FileResponse(C("objetos", a["objeto"]), media_type=mt)
-    if a["objeto"].endswith(".avif"):
-        return FileResponse(C("objetos", a["objeto"]), media_type="image/avif")
+    if a["objeto"].endswith((".avif", ".webp")):
+        return FileResponse(C("objetos", a["objeto"]), media_type="image/" + a["objeto"].rsplit(".", 1)[1])
     cache = C("cache", (a["duplicata_de"] or ident) + ".webp")
     if not os.path.exists(cache):
         open(cache + ".tmp", "wb").write(midia.tela_foto(_bytes_original(a)))

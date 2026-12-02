@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, features
 
 try:
     import pillow_heif
@@ -37,11 +37,16 @@ def foto(dados):
     if escala != 1.0:
         im = im.resize((max(16, round(W * escala)), max(16, round(H * escala))), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, format="AVIF", quality=q, speed=6, subsampling="4:2:0")
+    if features.check("avif"):
+        im.save(buf, format="AVIF", quality=q, speed=6, subsampling="4:2:0")
+        fmt = "avif"
+    else:  # Pillow sem AVIF: WebP com qualidade equivalente (um pouco maior)
+        im.save(buf, format="WEBP", quality=min(90, q + 25), method=6)
+        fmt = "webp"
     out = buf.getvalue()
     if len(out) >= len(dados):
         return None, "a versão compacta não ficou menor"
-    return out, {"formato": "avif", "escala": escala, "qualidade": q, "largura": im.size[0], "altura": im.size[1]}
+    return out, {"formato": fmt, "escala": escala, "qualidade": q, "largura": im.size[0], "altura": im.size[1]}
 
 
 def tem_encoder(nome):

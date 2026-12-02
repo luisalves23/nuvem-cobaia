@@ -94,10 +94,11 @@ class Fila:
             out, inf = maximo.foto(dados)
             if out is None:
                 return None
-            obj = ident + ".avif"
+            obj = ident + "." + inf["formato"]
             open(self.caminho("objetos", obj), "wb").write(out)
-            return (obj, len(out), f"AVIF qualidade {inf['qualidade']} · {int(inf['escala'] * 100)}% da resolução",
-                    False, "avif", hashlib.sha256(out).hexdigest())
+            return (obj, len(out),
+                    f"{inf['formato'].upper()} qualidade {inf['qualidade']} · {int(inf['escala'] * 100)}% da resolução",
+                    False, inf["formato"], hashlib.sha256(out).hexdigest())
         obj = ident + ".mp4"
         inf = maximo.video(entrada, self.caminho("objetos", obj), lambda p: self._progresso(ident, 10 + p * 0.88))
         if not inf:

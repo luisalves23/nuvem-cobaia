@@ -23,7 +23,7 @@ esac
 passo "1/6 · Instalando o que o sistema precisa (Python, ffmpeg)"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq python3 python3-venv python3-pip ffmpeg qrencode avahi-daemon rsync >/dev/null
+apt-get install -y -qq python3 python3-venv python3-pip ffmpeg qrencode avahi-daemon rsync curl >/dev/null
 
 passo "2/6 · Criando o usuário do serviço e as pastas"
 id "$USUARIO" >/dev/null 2>&1 || useradd --system --home "$DADOS" --shell /usr/sbin/nologin "$USUARIO"
@@ -39,7 +39,7 @@ python3 -m venv "$APP/.venv"
 "$APP/.venv/bin/pip" install -q -r "$APP/requirements.txt"
 
 passo "4/6 · Preparando o compactador (compila o núcleo .cobaia uma vez)"
-sudo -u "$USUARIO" env NUMBA_CACHE_DIR="$DADOS/.numba" PYTHONPATH="$APP" "$APP/.venv/bin/python" -c "
+cd "$APP" && sudo -u "$USUARIO" env NUMBA_CACHE_DIR="$DADOS/.numba" PYTHONPATH="$APP" "$APP/.venv/bin/python" -c "
 import numpy as np
 from cobaia import nucleo
 P = np.zeros((2, 2, 64), np.int32); P[0, 0, 0] = 5; P[1, 1, 1] = -3
