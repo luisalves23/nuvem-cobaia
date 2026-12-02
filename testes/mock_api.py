@@ -81,10 +81,10 @@ PALETAS = [
 def gerar_foto_sintetica(seed: int, largura: int = 1200, altura: int = 900) -> Image.Image:
     """Cria uma imagem fotográfica suave e esteticamente agradável para a galeria."""
     c1, c2, c3, estilo = PALETAS[seed % len(PALETAS)]
-    img = Image.new("RGB", (largura, altura))
-    px = img.load()
 
-    # Gradiente vertical com 3 paradas
+    # Gradiente vertical rápido (faixa 1×altura esticada em C pelo Pillow)
+    faixa = Image.new("RGB", (1, altura))
+    fpx = faixa.load()
     for y in range(altura):
         t = y / max(1, altura - 1)
         if t < 0.55:
@@ -97,8 +97,8 @@ def gerar_foto_sintetica(seed: int, largura: int = 1200, altura: int = 900) -> I
             r = int(c2[0] + (c3[0] - c2[0]) * u)
             g = int(c2[1] + (c3[1] - c2[1]) * u)
             b = int(c2[2] + (c3[2] - c2[2]) * u)
-        for x in range(largura):
-            px[x, y] = (r, g, b)
+        fpx[0, y] = (r, g, b)
+    img = faixa.resize((largura, altura), Image.Resampling.BILINEAR)
 
     draw = ImageDraw.Draw(img, "RGBA")
 

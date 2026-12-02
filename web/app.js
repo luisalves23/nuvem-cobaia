@@ -802,6 +802,13 @@ function iniciarFilaEnvios() {
   renderizarListaEnvios();
   atualizarPillEnvios();
   bombearFilaEnvios();
+
+  const secEnvios = $('sec-lista-envios');
+  if (!secEnvios.hidden) {
+    requestAnimationFrame(() => {
+      secEnvios.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
 }
 
 function bombearFilaEnvios() {
@@ -1312,7 +1319,9 @@ async function baixarArquivoAtual() {
         banner.className = 'verificacao-banner ok';
         banner.textContent = '✓ Idêntico ao original';
         banner.hidden = false;
-        mostrarToast('✓ Idêntico ao original');
+        if (!estado.visInfoAberta) {
+          mostrarToast('✓ Idêntico ao original');
+        }
       } else if (esperado) {
         banner.className = 'verificacao-banner erro';
         banner.textContent = 'Atenção: o SHA-256 baixado não conferiu com o registrado.';

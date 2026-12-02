@@ -462,7 +462,7 @@ button {
 
 .marca-icone-grande {
   border-radius: 22%;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--borda);
 }
 
 .tela-auth {
@@ -552,6 +552,7 @@ button {
 
 .marca-mini img {
   border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--borda);
 }
 
 .marca-nome {
@@ -791,7 +792,6 @@ button {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
-  max-width: 340px;
   padding: 3px;
   border-radius: 12px;
   background: var(--bg-secundario);
@@ -1281,9 +1281,10 @@ button {
 .modo-selo {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--raio-pill);
+  padding: 5px 10px;
+  border-radius: 10px;
   font-size: 12.5px;
+  line-height: 1.35;
   font-weight: 600;
 }
 
@@ -2345,6 +2346,10 @@ button {
 
   .barra-filtros {
     padding: 0 24px 20px;
+  }
+
+  .segmented {
+    max-width: 340px;
   }
 
   .grupo-cabecalho {
