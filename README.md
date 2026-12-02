@@ -19,10 +19,12 @@ Requisitos: notebook 64 bits (x86_64 ou ARM64), 2 GB de RAM ou mais (testado par
 
 ```bash
 sudo apt install -y git
-git clone https://github.com/SEU-USUARIO/nuvem-cobaia.git
+git clone https://github.com/luisalves23/nuvem-cobaia.git
 cd nuvem-cobaia
 sudo ./instalar.sh
 ```
+
+> O repositório é privado. Para clonar no notebook, entre antes no GitHub pelo terminal: `sudo apt install -y gh && gh auth login` (escolha HTTPS e entre pelo navegador ou pelo código). Outro jeito é deixar o repositório público.
 
 No fim, o instalador mostra o endereço e um **QR code**. Aponte a câmera do celular e abra; na primeira vez, crie a sua conta.
 
