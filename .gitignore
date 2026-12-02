@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.numba/
+nuvem-teste-*/
+dados/
+*.cobaia
+.DS_Store
