@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0C0B0B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nuvem Cobaia">
+  <meta name="description" content="Sua nuvem pessoal de fotos e vídeos, no seu notebook, economizando espaço.">
+  <title>Nuvem Cobaia</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icones/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icones/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icones/apple-touch-icon.png">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <!-- Tela de carregamento inicial -->
+  <div id="tela-carregando" class="tela tela-centro" aria-live="polite">
+    <div class="splash-box">
+      <img src="/icones/icon.svg" alt="Nuvem Cobaia" class="marca-icone-grande" width="84" height="84">
+      <div id="splash-spinner" class="spinner" aria-label="Carregando"></div>
+      <div id="splash-erro" class="erro-bloco" hidden>
+        <p id="splash-erro-texto">Não foi possível conectar ao notebook.</p>
+        <button id="btn-tentar-conexao" type="button" class="btn btn-primario">Tentar novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela 1: Boas-vindas / criar primeira conta -->
+  <main id="tela-boas-vindas" class="tela tela-auth" hidden>
+    <div class="auth-card">
+      <div class="auth-topo">
+        <img src="/icones/icon.svg" alt="Nuvem Cobaia" class="marca-icone-grande" width="88" height="88">
+        <h1 class="auth-titulo">Sua nuvem, no seu notebook</h1>
+        <p class="auth-subtitulo">Guarde suas fotos e vídeos em casa economizando espaço. Crie sua conta principal para começar.</p>
+      </div>
+      <form id="form-criar-conta" class="auth-form" novalidate>
+        <div class="campo-grupo">
+          <label for="criar-nome" class="campo-label">Seu nome</label>
+          <input id="criar-nome" name="nome" type="text" class="campo-input" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex.: luis" required>
+        </div>
+        <div class="campo-grupo">
+          <label for="criar-senha" class="campo-label">Senha</label>
+          <div class="campo-senha-wrap">
+            <input id="criar-senha" name="senha" type="password" class="campo-input" autocomplete="new-password" placeholder="Crie uma senha" required>
+            <button type="button" class="btn-ver-senha" data-alvo="criar-senha" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="criar-erro" class="form-erro" role="alert" hidden></p>
+        <button id="btn-comecar" type="submit" class="btn btn-primario btn-largo">Começar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Tela 2: Entrar -->
+  <main id="tela-entrar" class="tela tela-auth" hidden>
+    <div class="auth-card">
+      <div class="auth-topo">
+        <img src="/icones/icon.svg" alt="Nuvem Cobaia" class="marca-icone-grande" width="80" height="80">
+        <h1 class="auth-titulo">Entrar</h1>
+        <p class="auth-subtitulo">Acesse suas fotos e vídeos guardados na Nuvem Cobaia.</p>
+      </div>
+      <form id="form-entrar" class="auth-form" novalidate>
+        <div class="campo-grupo">
+          <label for="entrar-nome" class="campo-label">Nome</label>
+          <input id="entrar-nome" name="nome" type="text" class="campo-input" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Seu nome de usuário" required>
+        </div>
+        <div class="campo-grupo">
+          <label for="entrar-senha" class="campo-label">Senha</label>
+          <div class="campo-senha-wrap">
+            <input id="entrar-senha" name="senha" type="password" class="campo-input" autocomplete="current-password" placeholder="Sua senha" required>
+            <button type="button" class="btn-ver-senha" data-alvo="entrar-senha" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="entrar-erro" class="form-erro" role="alert" hidden></p>
+        <button id="btn-entrar" type="submit" class="btn btn-primario btn-largo">Entrar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Tela 3: Início (Galeria) -->
+  <div id="tela-galeria" class="tela tela-app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="marca-mini">
+          <img src="/icones/icon.svg" alt="" width="28" height="28" aria-hidden="true">
+          <span class="marca-nome">Nuvem Cobaia</span>
+        </div>
+        <div class="topbar-acoes">
+          <button id="btn-pill-envios" type="button" class="pill-atividade" hidden aria-label="Ver envios em andamento">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="pill-envios-texto" class="tabular">Enviando…</span>
+          </button>
+          <button id="btn-ajustes" type="button" class="btn-icone" aria-label="Ajustes">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container-principal">
+      <!-- Cabeçalho de economia (a estrela do produto) -->
+      <section class="hero-economia" aria-label="Resumo de economia">
+        <div class="hero-topo">
+          <div class="hero-principal">
+            <h1 class="hero-titulo">
+              <span class="hero-prefixo">Você economizou</span>
+              <span class="hero-valor-linha">
+                <strong id="hero-economizado" class="hero-numero tabular">0 B</strong>
+                <span id="hero-badge-pct" class="badge-economia tabular" hidden></span>
+              </span>
+            </h1>
+            <p id="hero-detalhe" class="hero-detalhe tabular">Nenhum arquivo guardado ainda</p>
+          </div>
+          <div id="hero-fila-badge" class="badge-fila" hidden>
+            <span class="spinner-mini" aria-hidden="true"></span>
+            <span id="hero-fila-texto" class="tabular"></span>
+          </div>
+        </div>
+
+        <div class="disco-bloco" aria-label="Espaço em disco do notebook">
+          <div class="disco-topo">
+            <span class="disco-rotulo">Disco do notebook</span>
+            <span id="disco-texto" class="disco-numeros tabular">—</span>
+          </div>
+          <div class="barra-trilha" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="disco-barra-wrap">
+            <div id="disco-barra-fill" class="barra-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filtros: Segmented Control estilo iOS -->
+      <div class="barra-filtros">
+        <div class="segmented" role="tablist" aria-label="Filtrar galeria" data-indice="0">
+          <div class="segmented-indicador" aria-hidden="true"></div>
+          <button type="button" class="segmented-btn ativo" role="tab" aria-selected="true" data-filtro="tudo">Tudo</button>
+          <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-filtro="foto">Fotos</button>
+          <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-filtro="video">Vídeos</button>
+        </div>
+      </div>
+
+      <!-- Estado vazio -->
+      <section id="galeria-vazia" class="estado-vazio" hidden>
+        <div class="vazio-ilustracao" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="14" width="48" height="36" rx="8"/>
+            <circle cx="24" cy="28" r="4"/>
+            <path d="m14 44 12-12 9 9 6-6 9 9"/>
+          </svg>
+        </div>
+        <h2 id="vazio-titulo" class="vazio-titulo">Envie sua primeira foto</h2>
+        <p id="vazio-texto" class="vazio-texto">Suas fotos e vídeos ficam salvos direto no seu notebook, ocupando bem menos espaço.</p>
+        <button id="btn-vazio-enviar" type="button" class="btn btn-primario">Escolher fotos e vídeos</button>
+      </section>
+
+      <!-- Grade agrupada por mês -->
+      <section id="galeria-grupos" class="galeria-grupos" aria-label="Suas fotos e vídeos"></section>
+
+      <!-- Sentinela de paginação infinita -->
+      <div id="galeria-sentinela" class="sentinela" hidden>
+        <div class="spinner-mini" aria-label="Carregando mais itens"></div>
+      </div>
+    </main>
+
+    <!-- Botão flutuante "+" -->
+    <button id="btn-fab-enviar" type="button" class="fab" aria-label="Enviar fotos e vídeos">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Tela 6: Ajustes -->
+  <div id="tela-ajustes" class="tela tela-app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner topbar-ajustes">
+        <button id="btn-voltar-galeria" type="button" class="btn-voltar" aria-label="Voltar para a galeria">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Galeria</span>
+        </button>
+        <h1 class="topbar-titulo">Ajustes</h1>
+        <div class="topbar-espaco" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main class="container-ajustes">
+      <!-- Armazenamento -->
+      <section class="ajuste-secao">
+        <h2 class="ajuste-titulo">Armazenamento</h2>
+        <div class="ajuste-card">
+          <div class="ajuste-bloco">
+            <div class="disco-topo">
+              <span class="ajuste-label-forte">Disco do notebook</span>
+              <span id="aj-disco-numeros" class="disco-numeros tabular">—</span>
+            </div>
+            <div class="barra-trilha barra-alta">
+              <div id="aj-disco-fill" class="barra-fill"></div>
+            </div>
+            <div class="ajuste-meta-linha">
+              <span id="aj-notebook-info" class="texto-secundario tabular">—</span>
+              <span id="aj-fila-info" class="texto-secundario tabular">—</span>
+            </div>
+          </div>
+
+          <div class="ajuste-divisor"></div>
+
+          <div class="ajuste-bloco">
+            <div class="ajuste-subtitulo-bloco">Economia por modo</div>
+            <div class="modos-stats">
+              <div class="modo-stat-item">
+                <div class="modo-stat-topo">
+                  <span class="modo-stat-nome">100% fiel</span>
+                  <span id="aj-fiel-econ" class="modo-stat-pct tabular">—</span>
+                </div>
+                <div id="aj-fiel-bytes" class="texto-secundario tabular">Sem arquivos neste modo</div>
+              </div>
+              <div class="modo-stat-item">
+                <div class="modo-stat-topo">
+                  <span class="modo-stat-nome">Máximo</span>
+                  <span id="aj-max-econ" class="modo-stat-pct tabular">—</span>
+                </div>
+                <div id="aj-max-bytes" class="texto-secundario tabular">Sem arquivos neste modo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pessoas (apenas admin) -->
+      <section id="sec-pessoas" class="ajuste-secao" hidden>
+        <div class="ajuste-secao-topo">
+          <h2 class="ajuste-titulo">Pessoas</h2>
+          <button id="btn-abrir-nova-pessoa" type="button" class="btn-texto-acao">+ Nova conta</button>
+        </div>
+        <div class="ajuste-card">
+          <form id="form-nova-pessoa" class="nova-pessoa-form" hidden novalidate>
+            <div class="nova-pessoa-grid">
+              <input id="nova-pessoa-nome" type="text" class="campo-input" placeholder="Nome da pessoa" autocomplete="off" autocapitalize="none" required>
+              <input id="nova-pessoa-senha" type="password" class="campo-input" placeholder="Senha inicial" autocomplete="new-password" required>
+            </div>
+            <div class="nova-pessoa-rodape">
+              <label class="switch-label">
+                <input id="nova-pessoa-admin" type="checkbox" class="switch-input">
+                <span class="switch-trilha" aria-hidden="true"></span>
+                <span>Administrador</span>
+              </label>
+              <div class="nova-pessoa-botoes">
+                <button id="btn-cancelar-pessoa" type="button" class="btn btn-secundario btn-sm">Cancelar</button>
+                <button id="btn-criar-pessoa" type="submit" class="btn btn-primario btn-sm">Criar</button>
+              </div>
+            </div>
+            <p id="nova-pessoa-erro" class="form-erro" role="alert" hidden></p>
+          </form>
+
+          <ul id="lista-pessoas" class="lista-pessoas"></ul>
+        </div>
+        <p class="ajuste-rodape-nota">Cada pessoa vê apenas as próprias fotos e vídeos.</p>
+      </section>
+
+      <!-- Instalar no celular -->
+      <section class="ajuste-secao">
+        <h2 class="ajuste-titulo">Instalar no celular</h2>
+        <div class="ajuste-card">
+          <div id="instalar-prompt-wrap" class="ajuste-bloco" hidden>
+            <p class="texto-corpo">Instale a Nuvem Cobaia direto na tela inicial como um aplicativo.</p>
+            <button id="btn-instalar-pwa" type="button" class="btn btn-primario" style="margin-top: 12px;">Instalar aplicativo</button>
+          </div>
+          <div class="ajuste-bloco">
+            <div class="instalar-passos">
+              <div class="instalar-item">
+                <div class="instalar-badge">iPhone</div>
+                <p class="texto-secundario">Abra no <strong>Safari</strong>, toque no botão <strong>Compartilhar</strong> na barra inferior e escolha <strong>Adicionar à Tela de Início</strong>.</p>
+              </div>
+              <div class="instalar-item">
+                <div class="instalar-badge">Android</div>
+                <p class="texto-secundario">Abra no <strong>Chrome</strong>, toque no menu <strong>⋮</strong> no canto superior direito e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre -->
+      <section class="ajuste-secao">
+        <h2 class="ajuste-titulo">Sobre</h2>
+        <div class="ajuste-card">
+          <div class="ajuste-bloco sobre-bloco">
+            <div class="sobre-marca">
+              <img src="/icones/icon.svg" alt="" width="40" height="40" aria-hidden="true">
+              <div>
+                <div class="ajuste-label-forte">Nuvem Cobaia</div>
+                <div class="texto-secundario">Formato .cobaia</div>
+              </div>
+            </div>
+            <p class="sobre-texto">
+              No modo 100% fiel, o arquivo .cobaia reorganiza os dados internos da foto para ocupar menos espaço sem alterar nenhum bit.<br>
+              Antes de apagar o envio original, o notebook desempacota o arquivo e confere o SHA-256 bit a bit.<br>
+              No modo Máximo, fotos e vídeos são recompactados para caber muito mais na sua casa com visual quase idêntico.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sair -->
+      <section class="ajuste-secao">
+        <div class="ajuste-card">
+          <div class="ajuste-linha-conta">
+            <div class="conta-atual-info">
+              <span class="texto-secundario">Conectado como</span>
+              <strong id="aj-usuario-nome">—</strong>
+            </div>
+            <button id="btn-sair" type="button" class="btn-perigo-texto">Sair</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tela 4: Sheet de Enviar (sobe de baixo) -->
+  <div id="modal-enviar" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-enviar-titulo" hidden>
+    <div class="sheet-backdrop" data-fechar-enviar></div>
+    <div class="sheet-painel">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-topo">
+        <div>
+          <h2 id="sheet-enviar-titulo" class="sheet-titulo">Enviar para a nuvem</h2>
+          <p class="sheet-subtitulo">Você pode fechar esta janela — o envio continua na galeria.</p>
+        </div>
+        <button type="button" class="btn-fechar-circulo" data-fechar-enviar aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sheet-conteudo">
+        <!-- Seletor de arquivos -->
+        <div id="zona-arquivos" class="zona-arquivos">
+          <input id="input-arquivos" type="file" multiple accept="image/*,video/*" class="sr-only">
+          <label for="input-arquivos" class="zona-label">
+            <span class="zona-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </span>
+            <span id="zona-titulo" class="zona-titulo">Escolher fotos e vídeos</span>
+            <span id="zona-subtitulo" class="zona-subtitulo">Toque para abrir a galeria ou solte arquivos aqui</span>
+          </label>
+          <div id="selecao-resumo" class="selecao-resumo" hidden>
+            <span id="selecao-texto" class="tabular"></span>
+            <button id="btn-limpar-selecao" type="button" class="btn-texto-sutil">Limpar</button>
+          </div>
+        </div>
+
+        <!-- Dois cartões grandes de modo -->
+        <div class="modos-escolher" role="radiogroup" aria-label="Modo de armazenamento">
+          <button type="button" class="modo-card selecionado" role="radio" aria-checked="true" data-modo="fiel">
+            <div class="modo-card-topo">
+              <span class="modo-card-titulo">100% fiel</span>
+              <span class="modo-radio-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <p class="modo-card-desc">Guarda sem perder nenhum bit. O original volta idêntico.</p>
+            <span class="modo-selo modo-selo-azul">Fotos ~22% menores</span>
+          </button>
+
+          <button type="button" class="modo-card" role="radio" aria-checked="false" data-modo="maximo">
+            <div class="modo-card-topo">
+              <span class="modo-card-titulo">Máximo</span>
+              <span class="modo-radio-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </div>
+            <p class="modo-card-desc">Até 30% de perda de qualidade, quase nada de espaço.</p>
+            <span class="modo-selo modo-selo-verde">Fotos ~97% menores · vídeos ~85% menores</span>
+            <span class="modo-aviso">o original não é guardado</span>
+          </button>
+        </div>
+
+        <button id="btn-iniciar-envio" type="button" class="btn btn-primario btn-largo" disabled>Enviar</button>
+
+        <!-- Lista de envios em andamento e concluídos -->
+        <section id="sec-lista-envios" class="lista-envios-sec" hidden>
+          <div class="lista-envios-topo">
+            <h3 class="lista-envios-titulo">Envios</h3>
+            <button id="btn-limpar-envios" type="button" class="btn-texto-sutil" hidden>Limpar concluídos</button>
+          </div>
+          <ul id="lista-envios" class="lista-envios" aria-live="polite"></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela 5: Visualizador em tela cheia -->
+  <div id="visualizador" class="visualizador" role="dialog" aria-modal="true" aria-label="Visualizador de mídia" hidden>
+    <header class="vis-topbar">
+      <button id="vis-fechar" type="button" class="vis-btn" aria-label="Fechar visualizador">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="vis-titulo-wrap">
+        <div id="vis-data" class="vis-data">—</div>
+        <div id="vis-contador" class="vis-contador tabular"></div>
+      </div>
+      <button id="vis-btn-info" type="button" class="vis-btn" aria-label="Informações do arquivo" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+      </button>
+    </header>
+
+    <div id="vis-palco" class="vis-palco">
+      <button id="vis-anterior" type="button" class="vis-nav vis-nav-esq" aria-label="Item anterior">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
+      <div id="vis-midia-wrap" class="vis-midia-wrap">
+        <!-- Foto com suporte a zoom -->
+        <div id="vis-foto-container" class="vis-foto-container" hidden>
+          <img id="vis-foto" class="vis-foto" alt="" draggable="false">
+        </div>
+
+        <!-- Vídeo nativo -->
+        <div id="vis-video-container" class="vis-video-container" hidden>
+          <video id="vis-video" class="vis-video" controls playsinline preload="metadata"></video>
+          <div id="vis-video-fallback" class="vis-video-fallback" hidden>
+            <img id="vis-video-poster" class="vis-video-poster" alt="">
+            <div class="vis-video-fallback-card">
+              <p class="vis-fallback-titulo">Este navegador não reproduz este vídeo</p>
+              <p class="vis-fallback-desc">Vídeos no modo Máximo usam H.265. Baixe o arquivo para assistir no aparelho.</p>
+              <button id="vis-fallback-baixar" type="button" class="btn btn-primario">Baixar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estado em processamento ou erro -->
+        <div id="vis-status-container" class="vis-status-container" hidden>
+          <div id="vis-status-icone" class="spinner" aria-hidden="true"></div>
+          <p id="vis-status-titulo" class="vis-status-titulo"></p>
+          <p id="vis-status-desc" class="vis-status-desc"></p>
+        </div>
+      </div>
+
+      <button id="vis-proximo" type="button" class="vis-nav vis-nav-dir" aria-label="Próximo item">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- Painel de Informações ("i") -->
+    <aside id="vis-info-painel" class="info-painel" aria-label="Detalhes do arquivo" hidden>
+      <div class="info-grabber" aria-hidden="true"></div>
+      <div class="info-topo">
+        <div class="info-topo-texto">
+          <h2 id="info-nome" class="info-nome">—</h2>
+          <p id="info-data" class="info-data">—</p>
+        </div>
+        <button id="info-fechar" type="button" class="btn-fechar-circulo btn-fechar-escuro" aria-label="Fechar informações">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="info-corpo">
+        <!-- Comparação Original × Guardado em barras -->
+        <div class="info-card">
+          <div class="info-economia-destaque">
+            <span id="info-economia-pct" class="info-economia-num tabular">—</span>
+            <span id="info-economia-bytes" class="info-economia-sub tabular">—</span>
+          </div>
+          <div class="comp-barras">
+            <div class="comp-linha">
+              <div class="comp-meta">
+                <span>Original</span>
+                <span id="info-original-bytes" class="tabular">—</span>
+              </div>
+              <div class="comp-trilha">
+                <div class="comp-fill comp-fill-orig" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="comp-linha">
+              <div class="comp-meta">
+                <span>Guardado</span>
+                <span id="info-guardado-bytes" class="tabular">—</span>
+              </div>
+              <div class="comp-trilha">
+                <div id="info-guardado-barra" class="comp-fill comp-fill-guard" style="width: 50%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metadados técnicos -->
+        <div class="info-card info-lista">
+          <div class="info-linha">
+            <span class="info-chave">Modo</span>
+            <span id="info-modo" class="info-valor">—</span>
+          </div>
+          <div class="info-linha">
+            <span class="info-chave">Método</span>
+            <span id="info-metodo" class="info-valor">—</span>
+          </div>
+          <div id="info-linha-dimensoes" class="info-linha" hidden>
+            <span class="info-chave">Detalhes</span>
+            <span id="info-dimensoes" class="info-valor tabular">—</span>
+          </div>
+          <div id="info-linha-conferido" class="info-linha" hidden>
+            <span class="info-chave">Integridade</span>
+            <span class="selo-conferido">Conferido bit a bit ✓</span>
+          </div>
+          <div class="info-linha info-linha-sha">
+            <div class="info-sha-topo">
+              <span class="info-chave">SHA-256</span>
+              <button id="btn-copiar-sha" type="button" class="btn-copiar-sha">Copiar</button>
+            </div>
+            <code id="info-sha256" class="sha-mono">—</code>
+          </div>
+        </div>
+
+        <!-- Feedback de verificação após download fiel -->
+        <div id="info-verificacao" class="verificacao-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Ações: Baixar e Apagar (confirmação inline) -->
+        <div class="info-acoes">
+          <button id="btn-info-baixar" type="button" class="btn btn-primario btn-largo">Baixar original</button>
+
+          <button id="btn-info-apagar" type="button" class="btn btn-perigo-suave btn-largo">Apagar</button>
+
+          <div id="info-confirmar-apagar" class="confirmar-box" hidden>
+            <p class="confirmar-texto">Apagar este arquivo permanentemente do notebook?</p>
+            <div class="confirmar-botoes">
+              <button id="btn-cancelar-apagar" type="button" class="btn btn-secundario-escuro">Cancelar</button>
+              <button id="btn-confirmar-apagar" type="button" class="btn btn-perigo">Confirmar exclusão</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast discreto no estilo Apple -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/sha256.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
