@@ -24,8 +24,6 @@ cd nuvem-cobaia
 sudo ./instalar.sh
 ```
 
-> O repositório é privado. Para clonar no notebook, entre antes no GitHub pelo terminal: `sudo apt install -y gh && gh auth login` (escolha HTTPS e entre pelo navegador ou pelo código). Outro jeito é deixar o repositório público.
-
 No fim, o instalador mostra o endereço e um **QR code**. Aponte a câmera do celular e abra; na primeira vez, crie a sua conta.
 
 - O serviço liga sozinho junto com o notebook.
@@ -105,6 +103,9 @@ docs/        API, design, formato, resultados e o que divulgar
 testes/      testes de ponta a ponta e do formato
 ```
 Desenvolvimento local: `pip install -r requirements.txt` e depois `NUVEM_DADOS=./dados uvicorn servidor.app:app --port 8064`.
+
+## Licença
+MIT — veja [LICENSE](LICENSE).
 
 ---
 Feito no experimento "30 dias, 30 experimentos com Claude" do [@cobaia.dev](https://instagram.com/cobaia.dev).
