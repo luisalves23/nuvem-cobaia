@@ -69,6 +69,8 @@ def main():
         if video:
             a4, d4 = enviar(video, "maximo")
             itens.append(("vídeo máximo", a4["id"], d4))
+            a5, d5 = enviar(video, "fiel")
+            itens.append(("vídeo fiel", a5["id"], d5))
         t0 = time.time()
         while time.time() - t0 < 900:
             _, _, b = req("GET", "/api/resumo")
